@@ -43,4 +43,19 @@ What was before Ansible?
       - pings all hosts within inventory files.
     - $ ansible -i inventory.ini -m shell -a "apt install openjdk" all
     - $ ansible -i inventory.ini -m ping app # db to ping specific set of servers with inventory configured.   
+    - Reboot servers:
+      - $ ansible -i inventory.ini -m shell -a "/sbin/reboot" -f 10 # to allow simultaneous nodes to have execute commands 
+      ansible has a cap over 5
+    - $ ansible -i inventory.ini -m ansible.builtin.copy -a "src=/directory/file dest=/dst/file" # to coyp files within the nodes ansible.builtin.copy
+    - $ ansible -i inventory.ini -m ansible.builtin.file -a "src=/directory/file mode=0600" to set file permission using ansible.builtin.file.
+    - $ ansible -i inventory.ini -m ansible.builtin.file -a "src=/directory.file mode=0400 owner=user group=group"
+    - Check a package is present on servers
+      -$ ansible -i inventory.ini -m ansible.builtin.yum -a "name=<package-name>.<version>  state=present"
+    - check a server is present on server:
+      - $ ansible -i inventory.ini -m ansible.builtin.service -a "name=httpd state=present"
     
+  - while consifguring the ini for ansible inventory, give ansible_ssh_private_key_file=<ABSOLUTE_FILE_PATH>, not ~, /home/<user-name>/directory.
+   - ansible cant parse it if it cant read it
+  
+  - Ansible playbooks:
+    -  
