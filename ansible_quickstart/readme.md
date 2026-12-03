@@ -58,4 +58,12 @@ What was before Ansible?
    - ansible cant parse it if it cant read it
   
   - Ansible playbooks:
-    -  
+    -  Ansible playbooks is combined plays of each endividual plays to be executed by the ansible.
+    - Ansible playbooks written in YAML files to be executed.
+    - playbook starts with "---"  and "-" any indiavidual play to be defined with it.
+    -  in the ansible playbook written in YAML format, 
+      - define playbook name, hosts, execute as either using become, or remote_user
+      - define tasks, the tasks have names, and ansible modules -m like ansible.builtin.apt, yum, service, copy and others,
+        ans arguments win those modules like name, src dest become update_cache etc.
+  
+  - Ansible roels
