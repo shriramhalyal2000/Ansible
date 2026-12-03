@@ -65,5 +65,6 @@ What was before Ansible?
       - define playbook name, hosts, execute as either using become, or remote_user
       - define tasks, the tasks have names, and ansible modules -m like ansible.builtin.apt, yum, service, copy and others,
         ans arguments win those modules like name, src dest become update_cache etc.
-  
-  - Ansible roels
+    - to execute playbook use cmd:
+      $ ansible-playbook <hostname> -i inventory.yaml playbook.yaml -f <number of hosts> # max is set to 5, if there are more than 5 hjosts, to concurrently execute on all of them use that number   
+  - Ansible roles
