@@ -53,6 +53,33 @@ What was before Ansible?
       -$ ansible -i inventory.ini -m ansible.builtin.yum -a "name=<package-name>.<version>  state=present"
     - check a server is present on server:
       - $ ansible -i inventory.ini -m ansible.builtin.service -a "name=httpd state=present"
+    - ansible adhoc commands modules anre arguments with parameters.
+      - ansible.builtin.
+        - yum for RPM based OS - amzn linux(Redhat package Module)
+          - name: <package-name:version>
+          - state: <present/latest>
+          - update_cache: <ye/no> refreshes cache
+          - upgrade_cache: <yes/no> upgrades cache
+          - update: <dist> updates distribution of package
+        - apt debian based OS
+        - package # OS independent
+         // shares same prameters and arguments as yum
+        - file
+          - src: <source> of the file to be copied
+          - dst: <destination> of the ffile to be copied on to
+          - owner: < user> which os user of group should have acess 
+          - group: <group name >
+          - mode: 0755/0400/0644 file permission modes on which the file has to be set on the server
+          - become_user: execute task as which user
+          - state: directory if to create directory, or touch to create file
+
+        - copy // shares same parameters and arguments as file module
+        - service
+          - name: name of the installed service that has to be started
+          - state: <started/stopped/restarted> to start stop the service
+        - user/group
+          - name: name of the user/group to be created
+          - password: password set to user
     
   - while consifguring the ini for ansible inventory, give ansible_ssh_private_key_file=<ABSOLUTE_FILE_PATH>, not ~, /home/<user-name>/directory.
    - ansible cant parse it if it cant read it
@@ -67,4 +94,5 @@ What was before Ansible?
         ans arguments win those modules like name, src dest become update_cache etc.
     - to execute playbook use cmd:
       $ ansible-playbook <hostname> -i inventory.yaml playbook.yaml -f <number of hosts> # max is set to 5, if there are more than 5 hjosts, to concurrently execute on all of them use that number   
+    - ansible-playbook --check playbook.yaml # allows you to check playbook without actually executing the plabook
   - Ansible roles
