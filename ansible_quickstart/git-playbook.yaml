@@ -1,0 +1,33 @@
+---
+- name: Install GIT
+  hosts:
+  - node1
+  - node2
+  become: yes
+  vars:
+    packages:
+      - git
+  tasks:
+    - name: update installed packages
+      ansible.builtin.apt:
+        update_cache: true
+    - name: install git
+      ansible.builtin.apt:
+        name: "{{ packages }}"
+        state: present
+    - name: Create directory as ubuntu user
+      ansible.builtin.file:
+        dest: /home/ubuntu/ansible-file
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: '0755'
+      become_user: ubuntu
+    - name: Create file
+      ansible.builtin.file:
+        path: /home/ubuntu/ansible-file/file.txt
+        state: touch
+        owner: ubuntu
+        group: ubuntu
+        mode: '0644'
+      become_user: ubuntu

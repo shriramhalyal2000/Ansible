@@ -1,0 +1,22 @@
+---
+- name: Update web servers
+  hosts:
+    - node1
+    - node2
+  # vars:
+  #   - http_port: 8080
+  #   - packages: "my_packages"
+  become: true
+  tasks:
+    - name: Install apache httpd
+      ansible.builtin.apt:
+        name: apache2
+        state: latest
+        update_cache: yes
+    - name: Copy file with owner and persmissions
+      ansible.builtin.copy:
+        src: index.html
+        dest: /var/www/html
+        owner: root
+        group: root
+        mode: '0644' 
