@@ -1,0 +1,37 @@
+---
+- name: Install Nginx and configure webpage
+  hosts:
+  - node1
+  - node2
+  become: true
+  vars:
+    package:
+      - git
+      - nginx
+      - curl
+      - vim
+      - dnsutils
+  tasks:
+    - name: Update os and packages
+      ansible.builtin.apt:
+        update_cache: yes
+    - name: Delete httpd
+      ansible.builtin.apt:
+        name: apache2
+        state: absent
+    - name: Install packages
+      ansible.builtin.apt:
+        name: "{{ package }}"
+        state: present
+    - name: Start nginx service
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+    - name: Copy index page on to nginx 
+      ansible.builtin.copy:
+        src: index.html
+        dest: /var/www/html
+        owner: root
+        group: root
+        mode: '0644'
